@@ -64,12 +64,16 @@ async def entrypoint(ctx: JobContext) -> None:
         caller_phone or "unknown",
     )
 
-    session = AgentSession(
-        stt=build_stt(settings),
-        vad=build_vad(settings),
-        llm=build_llm(settings),
-        tts=build_tts_for_language(settings, language),
-    )
+    vad = build_vad(settings)
+    session_kwargs = {
+        "stt": build_stt(settings),
+        "llm": build_llm(settings),
+        "tts": build_tts_for_language(settings, language),
+    }
+    if vad is not None:
+        session_kwargs["vad"] = vad
+
+    session = AgentSession(**session_kwargs)
     agent = GrievanceIntakeAgent(call_record=record)
 
     async def on_shutdown() -> None:

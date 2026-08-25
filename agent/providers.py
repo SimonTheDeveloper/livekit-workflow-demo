@@ -18,6 +18,7 @@ itself; see README.md's "Running without credentials" section.
 from __future__ import annotations
 
 import logging
+from typing import Optional
 
 from livekit.agents import llm as llm_api
 from livekit.agents import stt as stt_api
@@ -50,8 +51,17 @@ def build_stt(settings: Settings) -> stt_api.STT:
     )
 
 
-def build_vad(settings: Settings) -> vad_api.VAD:
-    from livekit.plugins import silero
+def build_vad(settings: Settings) -> Optional[vad_api.VAD]:
+    del settings  # reserved for future VAD-related settings
+
+    try:
+        from livekit.plugins import silero
+    except ImportError:
+        logger.warning(
+            "Silero VAD plugin is not installed; continuing without VAD. "
+            "Install livekit-plugins-silero for production voice runs."
+        )
+        return None
 
     return silero.VAD.load()
 
