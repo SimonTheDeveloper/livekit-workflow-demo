@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Create a report to help us improve the template
+about: Create a report to help us improve the demo
 title: ''
 labels: bug
 assignees: ''
@@ -25,9 +25,9 @@ If applicable, add screenshots to help explain your problem.
 
 **Environment:**
  - OS: [e.g. macOS, Windows, Linux]
- - Node.js version: [e.g. 16.x, 18.x]
- - Python version: [e.g. 3.9, 3.11]
- - AWS CDK version: [e.g. 2.166.0]
+ - Node.js version: [e.g. 18.x, 20.x]
+ - Python version: [e.g. 3.11]
+ - Docker/docker-compose version (if relevant)
 
 **Additional context**
 Add any other context about the problem here.

@@ -1,24 +1,13 @@
-# Contributing to AWS WebApp Template
+# Contributing
 
-Thank you for considering contributing to the AWS WebApp Template! This template helps developers quickly set up full-stack web applications with AWS infrastructure.
+This is a demo project built incrementally, milestone by milestone — see
+README.md's "Milestone status" table for what's landed and what's next.
 
-## How to Contribute
-
-### Reporting Issues
-- Use the issue templates provided
-- Include relevant environment information
-- Provide clear reproduction steps
-
-### Suggesting Features
-- Use the feature request template
-- Explain the use case and benefits
-- Consider backwards compatibility
-
-### Pull Requests
+## Pull Requests
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Make your changes
-4. Test thoroughly
+4. Run the tests: `PYTHONPATH=. pytest shared/tests agent/tests backend/tests`
 5. Commit your changes (`git commit -m 'Add some amazing feature'`)
 6. Push to the branch (`git push origin feature/amazing-feature`)
 7. Open a Pull Request
@@ -28,25 +17,21 @@ Thank you for considering contributing to the AWS WebApp Template! This template
 ### Code Style
 - Follow existing code patterns
 - Use meaningful variable and function names
-- Comment complex logic
+- Comment complex or non-obvious logic — especially anything that deviates
+  from spec.md, and why
 
 ### Testing
-- Test your changes locally
-- Ensure CDK synthesis works
-- Verify deployment in a test AWS account
+- Pure logic (in `shared/`, and the non-LiveKit parts of `agent/`/`backend/`)
+  should have unit tests with no network calls
+- Anything that needs a real LiveKit room, real audio, or real third-party
+  credentials can't be unit tested the same way — note in the PR description
+  what was and wasn't verified
 
 ### Documentation
-- Update README.md if needed
-- Add inline comments for complex configurations
-- Update setup instructions if requirements change
-
-## Template Considerations
-
-When contributing, remember this is a template repository:
-- Keep configurations generic and customizable
-- Use placeholder values for user-specific settings
-- Document all required customizations
-- Avoid hardcoded values specific to your use case
+- Update README.md's milestone table when a milestone lands
+- Update spec.md's "Open assumptions" section if implementation reveals a
+  spec assumption was wrong (see the Deepgram Aura / German TTS note there
+  for an example)
 
 ## Questions?
 

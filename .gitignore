@@ -19,6 +19,11 @@ node_modules/
 *.code-workspace
 
 .vs
-/infrastructure/cdk/cdk.out/
-cdk.out/
+
+# Python test/cache artifacts
+.pytest_cache/
+*.egg-info/
+
+# LiveKit self-hosted server data (if run with local persistence)
+livekit-data/
 

@@ -1,87 +1,59 @@
 #!/bin/bash
 
-# AWS WebApp Template Setup Script
-echo "🚀 Setting up AWS WebApp Template..."
+# Voice AI intake demo — local dev setup script.
+echo "🚀 Setting up the voice AI intake demo..."
 
-# Check if required tools are installed
 echo "📋 Checking prerequisites..."
 
-# Check Python
 if ! command -v python3 &> /dev/null; then
-    echo "❌ Python 3 is required but not installed."
+    echo "❌ Python 3.11+ is required but not installed."
     exit 1
 fi
 
-# Check Node.js
 if ! command -v node &> /dev/null; then
     echo "❌ Node.js is required but not installed."
     exit 1
 fi
 
-# Check if .env file exists
-if [ ! -f ".env" ]; then
-    echo "📝 Creating .env file from template..."
-    if [ -f ".env.example" ]; then
-        cp .env.example .env
-        echo "✅ .env file created successfully!"
-        echo "⚠️  Please edit .env file with your AWS credentials before proceeding."
-        echo "📁 You can verify the file exists with: ls -la .env"
-    else
-        echo "❌ .env.example file not found!"
-        echo "Creating a basic .env file..."
-        cat > .env << EOF
-# AWS Credentials (replace with your actual values)
-AWS_ACCESS_KEY_ID=your_access_key_id
-AWS_SECRET_ACCESS_KEY=your_secret_access_key
-AWS_DEFAULT_REGION=your_default_region
-
-# Optional: Additional environment variables
-# DYNAMODB_TABLE_NAME=your_table_name
-# FRONTEND_BUCKET_NAME=your_bucket_name
-EOF
-        echo "✅ Basic .env file created!"
-        echo "⚠️  Please edit .env file with your AWS credentials before proceeding."
-    fi
-else
-    echo "✅ .env file already exists"
+if ! command -v docker &> /dev/null; then
+    echo "⚠️  Docker not found — you can still run each service directly with"
+    echo "   Poetry/npm, but docker-compose (the easiest path) needs it."
 fi
 
-# Install Poetry if not installed
+if [ ! -f ".env" ]; then
+    echo "📝 Creating .env from .env.example..."
+    cp .env.example .env
+    echo "✅ .env created. Edit it with your Deepgram / Azure OpenAI credentials"
+    echo "   before running the agent — see README.md's setup section."
+else
+    echo "✅ .env already exists"
+fi
+
 if ! command -v poetry &> /dev/null; then
     echo "📦 Installing Poetry..."
     curl -sSL https://install.python-poetry.org | python3 -
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
-# Install Python dependencies
-echo "📦 Installing Python dependencies..."
-cd backend
-poetry install
-cd ..
+echo "📦 Installing backend dependencies..."
+(cd backend && poetry install)
 
-# Install Node.js dependencies for root
-echo "📦 Installing Node.js dependencies..."
-npm install
+echo "📦 Installing agent dependencies..."
+(cd agent && poetry install)
 
-# Install frontend dependencies
 echo "📦 Installing frontend dependencies..."
-cd frontend
-npm install
-cd ..
+(cd frontend && npm install)
 
-# Install AWS CDK if not installed
-if ! command -v cdk &> /dev/null; then
-    echo "🛠️  Installing AWS CDK..."
-    npm install -g aws-cdk
-fi
-
+echo ""
 echo "✅ Setup complete!"
 echo ""
 echo "📋 Next steps:"
-echo "1. Edit .env file with your AWS credentials"
-echo "2. Update .github/workflows/deploy.yml with your AWS account details"
-echo "3. Configure AWS CLI: aws configure"
-echo "4. Bootstrap CDK: cdk bootstrap aws://ACCOUNT-NUMBER/REGION"
-echo "5. Deploy: cdk deploy"
+echo "1. Edit .env with your Deepgram + Azure OpenAI credentials"
+echo "   (the stack boots without them; the agent needs them to run a real call)"
+echo "2. Run the whole stack:      docker compose up --build"
+echo "   ...or run services individually — see README.md"
+echo "3. No credentials yet? Try:  cd agent && poetry run python -m agent.text_harness"
+echo "   to exercise the conversation design over plain text with just an"
+echo "   Azure OpenAI key — no LiveKit/Deepgram/phone setup needed."
 echo ""
-echo "🔗 For detailed instructions, see README.md"
+echo "🔗 For full details, see README.md"

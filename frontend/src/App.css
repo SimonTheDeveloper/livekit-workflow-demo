@@ -2,17 +2,6 @@
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
 .App-header {
   background-color: #282c34;
   min-height: 100vh;
@@ -20,19 +9,75 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  font-size: calc(10px + 1vmin);
   color: white;
+  padding: 2rem 1rem;
 }
 
-.App-link {
-  color: #61dafb;
+.App-header button {
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #61dafb;
+  color: #111;
+  margin: 1rem 0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.App-header button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.App-error {
+  color: #ff8080;
+}
+
+.App-calls {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 640px;
+  text-align: left;
+}
+
+.App-calls ul {
+  list-style: none;
+  padding: 0;
+}
+
+.App-call-row {
+  background: #1f232b;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.App-call-issue {
+  margin-top: 0.25rem;
+  color: #c9ccd1;
+  font-size: 0.8rem;
+}
+
+.App-incomplete-badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: #5c4300;
+  color: #ffd166;
+  font-size: 0.7rem;
+}
+
+.urgency-urgent {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.urgency-medium {
+  color: #ffd166;
+}
+
+.urgency-low {
+  color: #8fd694;
 }

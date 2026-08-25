@@ -1,49 +1,54 @@
 version: "3.8"
-services:
-  dynamodb:
-    image: amazon/dynamodb-local
-    ports:
-      - "8000:8000"
-    command: -jar DynamoDBLocal.jar -inMemory -sharedDb
 
-  dynamodb-init:
-    image: amazon/aws-cli
-    depends_on:
-      - dynamodb
-    entrypoint: >
-      sh -c "
-        sleep 5 &&
-        aws dynamodb create-table \
-          --table-name student-progress \
-          --attribute-definitions AttributeName=student_id,AttributeType=S AttributeName=subject_topic,AttributeType=S \
-          --key-schema AttributeName=student_id,KeyType=HASH AttributeName=subject_topic,KeyType=RANGE \
-          --provisioned-throughput ReadCapacityUnits=1,WriteCapacityUnits=1 \
-          --endpoint-url http://dynamodb:8000 \
-          --region us-west-2 || true
-      "
-    environment:
-      - AWS_ACCESS_KEY_ID=dummy
-      - AWS_SECRET_ACCESS_KEY=dummy
-      - AWS_DEFAULT_REGION=us-west-2
+# Self-hosted stack for the voice AI intake demo, per spec.md's decision to
+# run this on a single lightweight VPS rather than AWS ECS/Fargate. Every
+# service reads its configuration from .env (copy .env.example -> .env and
+# fill in real values before this does anything beyond boot).
+#
+# Milestone status (see README.md for details): the `agent` service needs
+# real Deepgram + Azure OpenAI credentials to do anything; without them it
+# will start and then fail each job with a clear "missing credentials" error
+# rather than silently pretending to work.
+
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml
+    ports:
+      - "7880:7880" # signaling / HTTP
+      - "7881:7881" # RTC over TCP (fallback)
+      - "50000-50100:50000-50100/udp" # RTC media
+    volumes:
+      - ./infrastructure/livekit.yaml:/etc/livekit.yaml:ro
 
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
     environment:
-      AWS_ACCESS_KEY_ID: dummy
-      AWS_SECRET_ACCESS_KEY: dummy
-      AWS_DEFAULT_REGION: us-west-2
-      DYNAMODB_TABLE_NAME: student-progress
-      DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
+      LIVEKIT_URL: ${LIVEKIT_URL:-ws://livekit:7880}
     ports:
       - "8001:8001"
     depends_on:
-      - dynamodb
-      - dynamodb-init
+      - livekit
+
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    env_file: .env
+    environment:
+      LIVEKIT_URL: ${LIVEKIT_URL:-ws://livekit:7880}
+      BACKEND_INTERNAL_URL: http://backend:8001
+    depends_on:
+      - livekit
+      - backend
 
   frontend:
     build: ./frontend
     environment:
-      - REACT_APP_API_URL=http://backend:8001
+      - REACT_APP_BACKEND_URL=http://localhost:8001
     ports:
       - "3000:3000"
     depends_on:

@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for this template
+about: Suggest an idea for this demo
 title: ''
 labels: enhancement
 assignees: ''

@@ -1,0 +1,25 @@
+# Minimal self-hosted LiveKit server config for local dev / the demo VPS.
+#
+# api_key/api_secret here MUST match LIVEKIT_API_KEY / LIVEKIT_API_SECRET in
+# .env — the backend and agent authenticate against this server with those
+# values. The devkey/devsecret defaults are fine for local dev on localhost;
+# generate real random ones (e.g. `openssl rand -base64 32`) before this
+# server is reachable from the internet.
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  # For local dev on one machine, loopback is enough. On the real demo VPS,
+  # set this to the VPS's public IP so WebRTC media can traverse NAT/firewalls
+  # correctly — see https://docs.livekit.io/home/self-hosting/ports-firewall/
+  use_external_ip: false
+
+keys:
+  devkey: devsecret_devsecret_devsecret_32ch
+
+# SIP trunk wiring (M5) is configured separately via LiveKit's SIP service /
+# API once a real SIP trunk provider account exists — see README.md's
+# "Milestone status" table. Nothing SIP-specific needs to live in this file.
+
+log_level: info

@@ -1,8 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+// Smoke test only: App.js makes network calls (token + calls list) on
+// mount/click, which aren't mocked here. This just confirms the page
+// renders its static content without throwing.
+test("renders the call-start button", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/start demo call/i)).toBeInTheDocument();
 });
