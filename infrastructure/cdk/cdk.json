@@ -1,3 +1,0 @@
-{
-  "app": "cd ../../backend && poetry run python ../../infrastructure/cdk/app.py"
-}
